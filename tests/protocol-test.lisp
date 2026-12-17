@@ -7,6 +7,13 @@
     (ok (plusp (length enc)))
     (ok (equalp raw dec))))
 
+(deftest protocol-snappy-string-input
+  ;; #15: non-octet input goes through compression-protocol:ensure-octets.
+  (let* ((text "héllo compression-protocol snappy")
+         (enc (compression-protocol:compress text :algorithm :snappy))
+         (dec (compression-protocol:decompress enc :algorithm :snappy)))
+    (ok (equalp (compression-protocol:ensure-octets text) dec))))
+
 ;;; Preamble declaring #xFFFFFFFF (~4 GiB) bytes, no body.
 (defparameter *4gib-header*
   (make-array 5 :element-type '(unsigned-byte 8)
