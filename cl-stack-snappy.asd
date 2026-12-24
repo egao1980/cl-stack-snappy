@@ -19,7 +19,7 @@
   :properties (:cl-repo (:provides ("cl-stack-snappy"))))
 
 (defsystem "cl-stack-snappy/tests"
-  :depends-on ("cl-stack-snappy" "rove")
+  :depends-on ("cl-stack-snappy" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
