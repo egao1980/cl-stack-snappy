@@ -28,7 +28,7 @@
   (ok (signals (compression-protocol:decompress *4gib-header* :algorithm :snappy
                                                               :max-output 1024)
                'compression-protocol:compression-limit-exceeded))
-  (ok (eq :x-snappy
+  (ok (eq :snappy
           (handler-case (compression-protocol:decompress *4gib-header* :algorithm :x-snappy
                                                                        :max-output 1024)
             (compression-protocol:compression-limit-exceeded (c)
